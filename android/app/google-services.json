@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1009844263880",
+    "project_id": "claramelo-258f5",
+    "storage_bucket": "claramelo-258f5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1009844263880:android:faf82f5057533e202b3efd",
+        "android_client_info": {
+          "package_name": "com.claramelo.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA_kdi1hK9Nulsu0SivqVhV8HYV0DGKRzs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
