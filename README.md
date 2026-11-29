@@ -5,7 +5,6 @@ Proyecto final del curso **SC-703 Programación para Dispositivos Móviles** (Un
 ## Integrantes
 - **Mariángel Serrano Ramírez** — Catálogo digital, detalle de productos, registro y administración del catálogo
 - **Jeremy Picado Chavarría** — Selección de productos, carrito de compras, autenticación, perfil y consulta de pedidos
-- **Jean Pol Soto Oses** — Finalización/envío de pedidos, búsqueda/filtrado y gestión de pedidos recibidos
 
 ## Arquitectura y Tecnologías
 - **Flutter & Dart** (exportado desde FlutterFlow `claramelo-uynzc9`)
