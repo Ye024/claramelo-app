@@ -552,9 +552,13 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                 ),
                                 suffixIcon: InkWell(
                                   onTap: () async {
-                                    safeSetState(() =>
-                                        _model.contraRegistroVisibility =
-                                            !_model.contraRegistroVisibility);
+                                    await ffTogglePasswordVisibility(
+                                      _model.contraRegistroFocusNode,
+                                      _model.contraRegistroTextController,
+                                      () => safeSetState(() =>
+                                          _model.contraRegistroVisibility =
+                                              !_model.contraRegistroVisibility),
+                                    );
                                   },
                                   focusNode: _model
                                       .contraRegistroPasswordVisibilityFocusNode
@@ -690,10 +694,15 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                 ),
                                 suffixIcon: InkWell(
                                   onTap: () async {
-                                    safeSetState(() => _model
-                                            .confirmarContraRegistroVisibility =
-                                        !_model
-                                            .confirmarContraRegistroVisibility);
+                                    await ffTogglePasswordVisibility(
+                                      _model.confirmarContraRegistroFocusNode,
+                                      _model
+                                          .confirmarContraRegistroTextController,
+                                      () => safeSetState(() => _model
+                                              .confirmarContraRegistroVisibility =
+                                          !_model
+                                              .confirmarContraRegistroVisibility),
+                                    );
                                   },
                                   focusNode: _model
                                       .confirmarContraRegistroPasswordVisibilityFocusNode

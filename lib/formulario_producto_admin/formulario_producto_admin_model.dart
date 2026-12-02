@@ -108,6 +108,11 @@ class FormularioProductoAdminModel
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
   String uploadedFileUrl_fotoProducto = '';
 
+  // State field(s) for urlImagenProdInput widget.
+  FocusNode? urlImagenProdInputFocusNode;
+  TextEditingController? urlImagenProdInputTextController;
+  String? Function(BuildContext, String?)?
+      urlImagenProdInputTextControllerValidator;
   // Stores action output result for [Backend Call - Create Document] action in Button widget.
   ProductosRecord? document;
 
@@ -136,5 +141,8 @@ class FormularioProductoAdminModel
 
     porcionesProdInputFocusNode?.dispose();
     porcionesProdInputTextController?.dispose();
+
+    urlImagenProdInputFocusNode?.dispose();
+    urlImagenProdInputTextController?.dispose();
   }
 }

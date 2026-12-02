@@ -420,9 +420,13 @@ class _IniciarSesionWidgetState extends State<IniciarSesionWidget> {
                               ),
                               suffixIcon: InkWell(
                                 onTap: () async {
-                                  safeSetState(() =>
-                                      _model.contraLoginVisibility =
-                                          !_model.contraLoginVisibility);
+                                  await ffTogglePasswordVisibility(
+                                    _model.contraLoginFocusNode,
+                                    _model.contraLoginTextController,
+                                    () => safeSetState(() =>
+                                        _model.contraLoginVisibility =
+                                            !_model.contraLoginVisibility),
+                                  );
                                 },
                                 focusNode: _model
                                     .contraLoginPasswordVisibilityFocusNode

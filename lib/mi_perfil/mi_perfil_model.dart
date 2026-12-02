@@ -25,6 +25,11 @@ class MiPerfilModel extends FlutterFlowModel<MiPerfilWidget> {
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
   String uploadedFileUrl_avatar = '';
 
+  // State field(s) for urlAvatarInput widget.
+  FocusNode? urlAvatarInputFocusNode;
+  TextEditingController? urlAvatarInputTextController;
+  String? Function(BuildContext, String?)?
+      urlAvatarInputTextControllerValidator;
   // State field(s) for nombrePerfil widget.
   FocusNode? nombrePerfilFocusNode;
   TextEditingController? nombrePerfilTextController;
@@ -53,6 +58,9 @@ class MiPerfilModel extends FlutterFlowModel<MiPerfilWidget> {
 
   @override
   void dispose() {
+    urlAvatarInputFocusNode?.dispose();
+    urlAvatarInputTextController?.dispose();
+
     nombrePerfilFocusNode?.dispose();
     nombrePerfilTextController?.dispose();
 

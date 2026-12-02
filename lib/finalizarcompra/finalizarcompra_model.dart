@@ -99,6 +99,11 @@ class FinalizarcompraModel extends FlutterFlowModel<FinalizarcompraWidget> {
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
   String uploadedFileUrl_comprobante = '';
 
+  // State field(s) for urlComprobanteInput widget.
+  FocusNode? urlComprobanteInputFocusNode;
+  TextEditingController? urlComprobanteInputTextController;
+  String? Function(BuildContext, String?)?
+      urlComprobanteInputTextControllerValidator;
   // Stores action output result for [Backend Call - Create Document] action in Button widget.
   PedidosRecord? pedidoCreado;
   // Stores action output result for [Backend Call - Create Document] action in Button widget.
@@ -130,5 +135,8 @@ class FinalizarcompraModel extends FlutterFlowModel<FinalizarcompraWidget> {
 
     codigoCuponFocusNode?.dispose();
     codigoCuponTextController?.dispose();
+
+    urlComprobanteInputFocusNode?.dispose();
+    urlComprobanteInputTextController?.dispose();
   }
 }

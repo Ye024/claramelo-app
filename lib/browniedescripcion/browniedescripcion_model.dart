@@ -61,6 +61,11 @@ class BrowniedescripcionModel
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
   String uploadedFileUrl_fotoResena = '';
 
+  // State field(s) for urlFotoResenaInput widget.
+  FocusNode? urlFotoResenaInputFocusNode;
+  TextEditingController? urlFotoResenaInputTextController;
+  String? Function(BuildContext, String?)?
+      urlFotoResenaInputTextControllerValidator;
   // Stores action output result for [Backend Call - Read Document] action in Button widget.
   ProductosRecord? prodResena;
   // Stores action output result for [Backend Call - Create Document] action in Button widget.
@@ -73,5 +78,8 @@ class BrowniedescripcionModel
   void dispose() {
     comentarioResenaFocusNode?.dispose();
     comentarioResenaTextController?.dispose();
+
+    urlFotoResenaInputFocusNode?.dispose();
+    urlFotoResenaInputTextController?.dispose();
   }
 }

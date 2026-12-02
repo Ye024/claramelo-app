@@ -334,6 +334,18 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'es': 'Subir foto (opcional)',
       'en': 'Upload photo (optional)',
     },
+    'hkkw2su9': {
+      'es': 'O pega URL de foto (opcional)',
+      'en': 'Or paste photo URL (optional)',
+    },
+    '2egw5vbi': {
+      'es': 'https://...',
+      'en': 'https://...',
+    },
+    '0qmq2y36': {
+      'es': 'Usar enlace',
+      'en': 'Use link',
+    },
     'jx6vv7h1': {
       'es': 'Publicar reseña',
       'en': 'Post review',
@@ -768,6 +780,18 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'es': 'Subir comprobante de pago',
       'en': 'Upload payment receipt',
     },
+    'aedvaryf': {
+      'es': 'O pega URL del comprobante (alternativo)',
+      'en': 'Or paste receipt URL (alternative)',
+    },
+    'tu2xmjf7': {
+      'es': 'https://...',
+      'en': 'https://...',
+    },
+    'l2q4k3x6': {
+      'es': 'Usar enlace',
+      'en': 'Use link',
+    },
     '17on5ov0': {
       'es': 'Resumen del Pedido',
       'en': 'Order Summary',
@@ -1159,6 +1183,18 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'es': 'Subir imagen a Firebase Storage',
       'en': 'Upload image to Firebase Storage',
     },
+    'wc0zzou8': {
+      'es': 'O pega URL de imagen (alternativo)',
+      'en': 'Or paste image URL (alternative)',
+    },
+    'evotca2d': {
+      'es': 'https://...',
+      'en': 'https://...',
+    },
+    'b4csb7hc': {
+      'es': 'Usar enlace',
+      'en': 'Use link',
+    },
     'xekphk08': {
       'es': 'Guardar producto',
       'en': 'Save product',
@@ -1197,6 +1233,18 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     'y4qgtglt': {
       'es': 'Cambiar foto de perfil',
       'en': 'Change profile photo',
+    },
+    'mf89jebi': {
+      'es': 'O pega URL de foto de perfil (alternativo)',
+      'en': 'Or paste profile photo URL (alternative)',
+    },
+    '1ws2dyuj': {
+      'es': 'https://...',
+      'en': 'https://...',
+    },
+    'iyr4r05t': {
+      'es': 'Guardar enlace de foto',
+      'en': 'Save photo link',
     },
     'nb7buso5': {
       'es': 'Información personal',
