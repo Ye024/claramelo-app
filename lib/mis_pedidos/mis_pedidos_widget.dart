@@ -587,11 +587,11 @@ class _MisPedidosWidgetState extends State<MisPedidosWidget> {
                                         ),
                                         Container(
                                           width: double.infinity,
-                                          height: 76.0,
+                                          height: 84.0,
                                           child:
                                               custom_widgets.OrderStatusStepper(
                                             width: double.infinity,
-                                            height: 76.0,
+                                            height: 84.0,
                                             estado: pedidoItem.estado,
                                           ),
                                         ),

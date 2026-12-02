@@ -1136,11 +1136,11 @@ class _AdminPedidosWidgetState extends State<AdminPedidosWidget> {
                                                       ),
                                                     Container(
                                                       width: double.infinity,
-                                                      height: 74.0,
+                                                      height: 84.0,
                                                       child: custom_widgets
                                                           .OrderStatusStepper(
                                                         width: double.infinity,
-                                                        height: 74.0,
+                                                        height: 84.0,
                                                         estado:
                                                             pedidoItem.estado,
                                                       ),
