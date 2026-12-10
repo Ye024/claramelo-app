@@ -288,10 +288,10 @@ class _AdminPanelWidgetState extends State<AdminPanelWidget> {
                                     ),
                                     child: Container(
                                       width: double.infinity,
-                                      height: 230.0,
+                                      height: 250.0,
                                       child: custom_widgets.AdminSalesChart(
                                         width: double.infinity,
-                                        height: 230.0,
+                                        height: 250.0,
                                         pendientes: _model.pedidosLista
                                             .where(
                                                 (e) => e.estado == 'pendiente')

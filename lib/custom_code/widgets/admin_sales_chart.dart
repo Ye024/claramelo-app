@@ -59,123 +59,136 @@ class AdminSalesChart extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: const Color(0xFFF1DBCA), width: 1.5),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Expanded(
-                child: Text(
-                  'Resumen de Pedidos',
-                  style: TextStyle(
-                    color: Color(0xFF542617),
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF8F0E0),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFC87F4E)),
-                ),
-                child: Text(
-                  '₡${ventas.toStringAsFixed(0)}',
-                  style: const TextStyle(
-                    color: Color(0xFFB05007),
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          ...items.map((item) {
-            final label = item.$1;
-            final count = item.$2;
-            final color = item.$3;
-            final ratio = count / maxVal;
-
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Row(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final maxWidth =
+              constraints.maxWidth.isFinite ? constraints.maxWidth : 320.0;
+          return FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.topCenter,
+            child: SizedBox(
+              width: maxWidth,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
-                    width: 84,
-                    child: Text(
-                      label,
-                      style: const TextStyle(
-                        color: Color(0xFF542617),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: Container(
-                      height: 14,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF1DBCA),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      alignment: Alignment.centerLeft,
-                      child: FractionallySizedBox(
-                        widthFactor: ratio.clamp(0.0, 1.0),
-                        child: Container(
-                          height: 14,
-                          decoration: BoxDecoration(
-                            color: color,
-                            borderRadius: BorderRadius.circular(8),
+                  Row(
+                    children: [
+                      const Expanded(
+                        child: Text(
+                          'Resumen de Pedidos',
+                          style: TextStyle(
+                            color: Color(0xFF542617),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  SizedBox(
-                    width: 28,
-                    child: Text(
-                      '$count',
-                      textAlign: TextAlign.right,
-                      style: const TextStyle(
-                        color: Color(0xFF542617),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF8F0E0),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: const Color(0xFFC87F4E)),
+                        ),
+                        child: Text(
+                          '₡${ventas.toStringAsFixed(0)}',
+                          style: const TextStyle(
+                            color: Color(0xFFB05007),
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                       ),
-                    ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  ...items.map((item) {
+                    final label = item.$1;
+                    final count = item.$2;
+                    final color = item.$3;
+                    final ratio = count / maxVal;
+
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 84,
+                            child: Text(
+                              label,
+                              style: const TextStyle(
+                                color: Color(0xFF542617),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Container(
+                              height: 14,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF1DBCA),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              alignment: Alignment.centerLeft,
+                              child: FractionallySizedBox(
+                                widthFactor: ratio.clamp(0.0, 1.0),
+                                child: Container(
+                                  height: 14,
+                                  decoration: BoxDecoration(
+                                    color: color,
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          SizedBox(
+                            width: 28,
+                            child: Text(
+                              '$count',
+                              textAlign: TextAlign.right,
+                              style: const TextStyle(
+                                color: Color(0xFF542617),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }),
+                  const Divider(color: Color(0xFFF1DBCA), height: 14),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Total pedidos: $totalPedidos',
+                        style: const TextStyle(
+                          color: Color(0xFFC87F4E),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      Text(
+                        'Ventas: ₡${ventas.toStringAsFixed(0)}',
+                        style: const TextStyle(
+                          color: Color(0xFF542617),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
-            );
-          }),
-          const Divider(color: Color(0xFFF1DBCA), height: 14),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Total pedidos: $totalPedidos',
-                style: const TextStyle(
-                  color: Color(0xFFC87F4E),
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              Text(
-                'Ventas: ₡${ventas.toStringAsFixed(0)}',
-                style: const TextStyle(
-                  color: Color(0xFF542617),
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
-        ],
+            ),
+          );
+        },
       ),
     );
   }

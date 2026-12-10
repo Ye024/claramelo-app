@@ -35,57 +35,60 @@ class StarRatingSelector extends StatelessWidget {
     return Container(
       width: width,
       height: height,
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
       decoration: BoxDecoration(
         color: const Color(0xFFF8F0E0),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0xFFF1DBCA), width: 1.2),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Flexible(
-            child: Text(
-              safeLabel,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: Color(0xFF542617),
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
+      child: Center(
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                safeLabel,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Color(0xFF542617),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: 8),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: List.generate(5, (index) {
-              final filled = index < safeRating;
-              return Icon(
-                filled ? Icons.star_rounded : Icons.star_border_rounded,
-                size: 20,
-                color:
-                    filled ? const Color(0xFFB05007) : const Color(0xFFC87F4E),
-              );
-            }),
-          ),
-          const SizedBox(width: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-            decoration: BoxDecoration(
-              color: const Color(0xFFFAF0E7),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: const Color(0xFFF1DBCA)),
+            const SizedBox(width: 8),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: List.generate(5, (index) {
+                final filled = index < safeRating;
+                return Icon(
+                  filled ? Icons.star_rounded : Icons.star_border_rounded,
+                  size: 20,
+                  color: filled
+                      ? const Color(0xFFB05007)
+                      : const Color(0xFFC87F4E),
+                );
+              }),
             ),
-            child: Text(
-              '$safeRating/5',
-              style: const TextStyle(
-                color: Color(0xFF542617),
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
+            const SizedBox(width: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFAF0E7),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: const Color(0xFFF1DBCA)),
+              ),
+              child: Text(
+                '$safeRating/5',
+                style: const TextStyle(
+                  color: Color(0xFF542617),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

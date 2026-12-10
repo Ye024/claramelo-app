@@ -523,10 +523,10 @@ class _PedidoConfirmadoWidgetState extends State<PedidoConfirmadoWidget> {
                       ),
                       Container(
                         width: double.infinity,
-                        height: 210.0,
+                        height: 295.0,
                         child: custom_widgets.ClarameloQrSinpe(
                           width: double.infinity,
-                          height: 210.0,
+                          height: 295.0,
                           codigo: 'CLARAMELO-${columnPedidosRecord.usuarioUid}',
                           monto: columnPedidosRecord.montoTotal,
                           titulo: 'Código QR de tu pedido',

@@ -1458,10 +1458,10 @@ class _FinalizarcompraWidgetState extends State<FinalizarcompraWidget> {
                                       'Efectivo')
                                     Container(
                                       width: double.infinity,
-                                      height: 220.0,
+                                      height: 295.0,
                                       child: custom_widgets.ClarameloQrSinpe(
                                         width: double.infinity,
-                                        height: 220.0,
+                                        height: 295.0,
                                         codigo: 'SINPE-8888-8888-CLARAMELO',
                                         monto:
                                             functions.calcularTotalConDescuento(
