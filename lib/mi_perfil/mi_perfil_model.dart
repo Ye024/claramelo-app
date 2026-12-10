@@ -1,6 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
+import '/backend/api_requests/api_calls.dart';
 import '/backend/backend.dart';
-import '/backend/firebase_storage/storage.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -20,11 +20,12 @@ class MiPerfilModel extends FlutterFlowModel<MiPerfilWidget> {
   ///  State fields for stateful widgets in this page.
 
   final formKey = GlobalKey<FormState>();
-  bool isDataUploading_avatar = false;
-  FFUploadedFile uploadedLocalFile_avatar =
+  bool isDataUploading_avatarCloud = false;
+  FFUploadedFile uploadedLocalFile_avatarCloud =
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
-  String uploadedFileUrl_avatar = '';
 
+  // Stores action output result for [Backend Call - API (UploadToCloudinary)] action in Button widget.
+  ApiCallResponse? cloudAvatarRes;
   // State field(s) for urlAvatarInput widget.
   FocusNode? urlAvatarInputFocusNode;
   TextEditingController? urlAvatarInputTextController;

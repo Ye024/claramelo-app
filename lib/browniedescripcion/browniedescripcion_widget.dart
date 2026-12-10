@@ -1,6 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
+import '/backend/api_requests/api_calls.dart';
 import '/backend/backend.dart';
-import '/backend/firebase_storage/storage.dart';
 import '/backend/schema/structs/index.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_choice_chips.dart';
@@ -1673,12 +1673,11 @@ class _BrowniedescripcionWidgetState extends State<BrowniedescripcionWidget> {
                                                       m.storagePath,
                                                       context))) {
                                             safeSetState(() => _model
-                                                    .isDataUploading_fotoResena =
+                                                    .isDataUploading_fotoResenaCloud =
                                                 true);
                                             var selectedUploadedFiles =
                                                 <FFUploadedFile>[];
 
-                                            var downloadUrls = <String>[];
                                             try {
                                               showUploadMessage(
                                                 context,
@@ -1706,31 +1705,17 @@ class _BrowniedescripcionWidgetState extends State<BrowniedescripcionWidget> {
                                                                     m.originalFilename,
                                                               ))
                                                       .toList();
-
-                                              downloadUrls = (await Future.wait(
-                                                selectedMedia.map(
-                                                  (m) async => await uploadData(
-                                                      m.storagePath, m.bytes),
-                                                ),
-                                              ))
-                                                  .where((u) => u != null)
-                                                  .map((u) => u!)
-                                                  .toList();
                                             } finally {
                                               ScaffoldMessenger.of(context)
                                                   .hideCurrentSnackBar();
-                                              _model.isDataUploading_fotoResena =
+                                              _model.isDataUploading_fotoResenaCloud =
                                                   false;
                                             }
                                             if (selectedUploadedFiles.length ==
-                                                    selectedMedia.length &&
-                                                downloadUrls.length ==
-                                                    selectedMedia.length) {
+                                                selectedMedia.length) {
                                               safeSetState(() {
-                                                _model.uploadedLocalFile_fotoResena =
+                                                _model.uploadedLocalFile_fotoResenaCloud =
                                                     selectedUploadedFiles.first;
-                                                _model.uploadedFileUrl_fotoResena =
-                                                    downloadUrls.first;
                                               });
                                               showUploadMessage(
                                                   context, 'Success!');
@@ -1742,8 +1727,57 @@ class _BrowniedescripcionWidgetState extends State<BrowniedescripcionWidget> {
                                             }
                                           }
 
-                                          _model.fotoResenaUrl =
-                                              _model.uploadedFileUrl_fotoResena;
+                                          if (_model.uploadedLocalFile_fotoResenaCloud !=
+                                                  null &&
+                                              (_model.uploadedLocalFile_fotoResenaCloud
+                                                      .bytes?.isNotEmpty ??
+                                                  false)) {
+                                            _model.cloudResenaRes =
+                                                await UploadToCloudinaryCall
+                                                    .call(
+                                              cloudName: 'tmnmvpxx',
+                                              uploadPreset: 'flutterflow_citas',
+                                              file: _model
+                                                  .uploadedLocalFile_fotoResenaCloud,
+                                            );
+
+                                            if ((_model.cloudResenaRes
+                                                    ?.succeeded ??
+                                                true)) {
+                                              _model.fotoResenaUrl =
+                                                  UploadToCloudinaryCall
+                                                      .secureUrl(
+                                                (_model.cloudResenaRes
+                                                        ?.jsonBody ??
+                                                    ''),
+                                              );
+                                              safeSetState(() {});
+                                              ScaffoldMessenger.of(context)
+                                                  .showSnackBar(
+                                                SnackBar(
+                                                  content: Text(
+                                                    'Foto de reseña subida a Cloudinary',
+                                                    style: TextStyle(),
+                                                  ),
+                                                  duration: Duration(
+                                                      milliseconds: 4000),
+                                                ),
+                                              );
+                                            } else {
+                                              ScaffoldMessenger.of(context)
+                                                  .showSnackBar(
+                                                SnackBar(
+                                                  content: Text(
+                                                    'Error al subir foto a Cloudinary.',
+                                                    style: TextStyle(),
+                                                  ),
+                                                  duration: Duration(
+                                                      milliseconds: 4000),
+                                                ),
+                                              );
+                                            }
+                                          }
+
                                           safeSetState(() {});
                                         },
                                         text:

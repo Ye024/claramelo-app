@@ -1,6 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
+import '/backend/api_requests/api_calls.dart';
 import '/backend/backend.dart';
-import '/backend/firebase_storage/storage.dart';
 import '/backend/schema/structs/index.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
@@ -94,11 +94,12 @@ class FinalizarcompraModel extends FlutterFlowModel<FinalizarcompraWidget> {
   // State field(s) for metodoPagoDropdown widget.
   String? metodoPagoDropdownValue;
   FormFieldController<String>? metodoPagoDropdownValueController;
-  bool isDataUploading_comprobante = false;
-  FFUploadedFile uploadedLocalFile_comprobante =
+  bool isDataUploading_comprobanteCloud = false;
+  FFUploadedFile uploadedLocalFile_comprobanteCloud =
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
-  String uploadedFileUrl_comprobante = '';
 
+  // Stores action output result for [Backend Call - API (UploadToCloudinary)] action in Button widget.
+  ApiCallResponse? cloudCompRes;
   // State field(s) for urlComprobanteInput widget.
   FocusNode? urlComprobanteInputFocusNode;
   TextEditingController? urlComprobanteInputTextController;

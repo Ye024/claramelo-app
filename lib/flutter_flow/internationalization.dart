@@ -975,10 +975,8 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Product Catalog (US-10)',
     },
     '6p18eghp': {
-      'es':
-          'Agrega, edita o desactiva postres y sube fotos a Firebase Storage.',
-      'en':
-          'Add, edit or disable desserts and upload photos to Firebase Storage.',
+      'es': 'Agrega, edita o desactiva postres y sube fotos a Cloudinary.',
+      'en': 'Add, edit or disable desserts and upload photos to Cloudinary.',
     },
     'nlc9bvu8': {
       'es': 'Cupones y Categorías',
@@ -1180,8 +1178,8 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Product Image',
     },
     'nllpgozt': {
-      'es': 'Subir imagen a Firebase Storage',
-      'en': 'Upload image to Firebase Storage',
+      'es': 'Subir imagen (Cloudinary)',
+      'en': 'Upload image (Cloudinary)',
     },
     'wc0zzou8': {
       'es': 'O pega URL de imagen (alternativo)',

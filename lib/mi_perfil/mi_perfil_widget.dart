@@ -1,6 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
+import '/backend/api_requests/api_calls.dart';
 import '/backend/backend.dart';
-import '/backend/firebase_storage/storage.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -413,12 +413,11 @@ class _MiPerfilWidgetState extends State<MiPerfilWidget> {
                                         selectedMedia.every((m) =>
                                             validateFileFormat(
                                                 m.storagePath, context))) {
-                                      safeSetState(() =>
-                                          _model.isDataUploading_avatar = true);
+                                      safeSetState(() => _model
+                                          .isDataUploading_avatarCloud = true);
                                       var selectedUploadedFiles =
                                           <FFUploadedFile>[];
 
-                                      var downloadUrls = <String>[];
                                       try {
                                         showUploadMessage(
                                           context,
@@ -438,30 +437,17 @@ class _MiPerfilWidgetState extends State<MiPerfilWidget> {
                                                       m.originalFilename,
                                                 ))
                                             .toList();
-
-                                        downloadUrls = (await Future.wait(
-                                          selectedMedia.map(
-                                            (m) async => await uploadData(
-                                                m.storagePath, m.bytes),
-                                          ),
-                                        ))
-                                            .where((u) => u != null)
-                                            .map((u) => u!)
-                                            .toList();
                                       } finally {
                                         ScaffoldMessenger.of(context)
                                             .hideCurrentSnackBar();
-                                        _model.isDataUploading_avatar = false;
+                                        _model.isDataUploading_avatarCloud =
+                                            false;
                                       }
                                       if (selectedUploadedFiles.length ==
-                                              selectedMedia.length &&
-                                          downloadUrls.length ==
-                                              selectedMedia.length) {
+                                          selectedMedia.length) {
                                         safeSetState(() {
-                                          _model.uploadedLocalFile_avatar =
+                                          _model.uploadedLocalFile_avatarCloud =
                                               selectedUploadedFiles.first;
-                                          _model.uploadedFileUrl_avatar =
-                                              downloadUrls.first;
                                         });
                                         showUploadMessage(context, 'Success!');
                                       } else {
@@ -472,19 +458,56 @@ class _MiPerfilWidgetState extends State<MiPerfilWidget> {
                                       }
                                     }
 
-                                    await currentUserReference!
-                                        .update(createUsersRecordData(
-                                      photoUrl: _model.uploadedFileUrl_avatar,
-                                    ));
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                        content: Text(
-                                          'Foto actualizada',
-                                          style: TextStyle(),
-                                        ),
-                                        duration: Duration(milliseconds: 4000),
-                                      ),
-                                    );
+                                    if (_model.uploadedLocalFile_avatarCloud !=
+                                            null &&
+                                        (_model.uploadedLocalFile_avatarCloud
+                                                .bytes?.isNotEmpty ??
+                                            false)) {
+                                      _model.cloudAvatarRes =
+                                          await UploadToCloudinaryCall.call(
+                                        cloudName: 'tmnmvpxx',
+                                        uploadPreset: 'flutterflow_citas',
+                                        file: _model
+                                            .uploadedLocalFile_avatarCloud,
+                                      );
+
+                                      if ((_model.cloudAvatarRes?.succeeded ??
+                                          true)) {
+                                        await currentUserReference!
+                                            .update(createUsersRecordData(
+                                          photoUrl:
+                                              UploadToCloudinaryCall.secureUrl(
+                                            (_model.cloudAvatarRes?.jsonBody ??
+                                                ''),
+                                          ),
+                                        ));
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                          SnackBar(
+                                            content: Text(
+                                              'Foto actualizada en Cloudinary',
+                                              style: TextStyle(),
+                                            ),
+                                            duration:
+                                                Duration(milliseconds: 4000),
+                                          ),
+                                        );
+                                      } else {
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                          SnackBar(
+                                            content: Text(
+                                              'Error al subir foto a Cloudinary.',
+                                              style: TextStyle(),
+                                            ),
+                                            duration:
+                                                Duration(milliseconds: 4000),
+                                          ),
+                                        );
+                                      }
+                                    }
+
+                                    safeSetState(() {});
                                   },
                                   text: FFLocalizations.of(context).getText(
                                     'y4qgtglt' /* Cambiar foto de perfil */,

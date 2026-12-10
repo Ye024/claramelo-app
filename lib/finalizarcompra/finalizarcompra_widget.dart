@@ -1,6 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
+import '/backend/api_requests/api_calls.dart';
 import '/backend/backend.dart';
-import '/backend/firebase_storage/storage.dart';
 import '/backend/schema/structs/index.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
@@ -1481,13 +1481,12 @@ class _FinalizarcompraWidgetState extends State<FinalizarcompraWidget> {
                                           selectedMedia.every((m) =>
                                               validateFileFormat(
                                                   m.storagePath, context))) {
-                                        safeSetState(() =>
-                                            _model.isDataUploading_comprobante =
-                                                true);
+                                        safeSetState(() => _model
+                                                .isDataUploading_comprobanteCloud =
+                                            true);
                                         var selectedUploadedFiles =
                                             <FFUploadedFile>[];
 
-                                        var downloadUrls = <String>[];
                                         try {
                                           showUploadMessage(
                                             context,
@@ -1508,31 +1507,17 @@ class _FinalizarcompraWidgetState extends State<FinalizarcompraWidget> {
                                                         m.originalFilename,
                                                   ))
                                               .toList();
-
-                                          downloadUrls = (await Future.wait(
-                                            selectedMedia.map(
-                                              (m) async => await uploadData(
-                                                  m.storagePath, m.bytes),
-                                            ),
-                                          ))
-                                              .where((u) => u != null)
-                                              .map((u) => u!)
-                                              .toList();
                                         } finally {
                                           ScaffoldMessenger.of(context)
                                               .hideCurrentSnackBar();
-                                          _model.isDataUploading_comprobante =
+                                          _model.isDataUploading_comprobanteCloud =
                                               false;
                                         }
                                         if (selectedUploadedFiles.length ==
-                                                selectedMedia.length &&
-                                            downloadUrls.length ==
-                                                selectedMedia.length) {
+                                            selectedMedia.length) {
                                           safeSetState(() {
-                                            _model.uploadedLocalFile_comprobante =
+                                            _model.uploadedLocalFile_comprobanteCloud =
                                                 selectedUploadedFiles.first;
-                                            _model.uploadedFileUrl_comprobante =
-                                                downloadUrls.first;
                                           });
                                           showUploadMessage(
                                               context, 'Success!');
@@ -1544,20 +1529,54 @@ class _FinalizarcompraWidgetState extends State<FinalizarcompraWidget> {
                                         }
                                       }
 
-                                      _model.comprobanteUrl =
-                                          _model.uploadedFileUrl_comprobante;
+                                      if (_model.uploadedLocalFile_comprobanteCloud !=
+                                              null &&
+                                          (_model.uploadedLocalFile_comprobanteCloud
+                                                  .bytes?.isNotEmpty ??
+                                              false)) {
+                                        _model.cloudCompRes =
+                                            await UploadToCloudinaryCall.call(
+                                          cloudName: 'tmnmvpxx',
+                                          uploadPreset: 'flutterflow_citas',
+                                          file: _model
+                                              .uploadedLocalFile_comprobanteCloud,
+                                        );
+
+                                        if ((_model.cloudCompRes?.succeeded ??
+                                            true)) {
+                                          _model.comprobanteUrl =
+                                              UploadToCloudinaryCall.secureUrl(
+                                            (_model.cloudCompRes?.jsonBody ??
+                                                ''),
+                                          );
+                                          safeSetState(() {});
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                            SnackBar(
+                                              content: Text(
+                                                'Comprobante subido a Cloudinary',
+                                                style: TextStyle(),
+                                              ),
+                                              duration:
+                                                  Duration(milliseconds: 4000),
+                                            ),
+                                          );
+                                        } else {
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                            SnackBar(
+                                              content: Text(
+                                                'Error al subir comprobante a Cloudinary.',
+                                                style: TextStyle(),
+                                              ),
+                                              duration:
+                                                  Duration(milliseconds: 4000),
+                                            ),
+                                          );
+                                        }
+                                      }
+
                                       safeSetState(() {});
-                                      ScaffoldMessenger.of(context)
-                                          .showSnackBar(
-                                        SnackBar(
-                                          content: Text(
-                                            'Comprobante adjuntado correctamente',
-                                            style: TextStyle(),
-                                          ),
-                                          duration:
-                                              Duration(milliseconds: 4000),
-                                        ),
-                                      );
                                     },
                                     text: FFLocalizations.of(context).getText(
                                       'u3isvi34' /* Subir comprobante de pago */,

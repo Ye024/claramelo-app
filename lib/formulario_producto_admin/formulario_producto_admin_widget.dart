@@ -1,6 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
+import '/backend/api_requests/api_calls.dart';
 import '/backend/backend.dart';
-import '/backend/firebase_storage/storage.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
@@ -1350,12 +1350,11 @@ class _FormularioProductoAdminWidgetState
                                                             m.storagePath,
                                                             context))) {
                                                   safeSetState(() => _model
-                                                          .isDataUploading_fotoProducto =
+                                                          .isDataUploading_fotoProductoCloud =
                                                       true);
                                                   var selectedUploadedFiles =
                                                       <FFUploadedFile>[];
 
-                                                  var downloadUrls = <String>[];
                                                   try {
                                                     showUploadMessage(
                                                       context,
@@ -1385,39 +1384,20 @@ class _FormularioProductoAdminWidgetState
                                                                       m.originalFilename,
                                                                 ))
                                                             .toList();
-
-                                                    downloadUrls = (await Future
-                                                            .wait(
-                                                      selectedMedia.map(
-                                                        (m) async =>
-                                                            await uploadData(
-                                                                m.storagePath,
-                                                                m.bytes),
-                                                      ),
-                                                    ))
-                                                        .where((u) => u != null)
-                                                        .map((u) => u!)
-                                                        .toList();
                                                   } finally {
                                                     ScaffoldMessenger.of(
                                                             context)
                                                         .hideCurrentSnackBar();
-                                                    _model.isDataUploading_fotoProducto =
+                                                    _model.isDataUploading_fotoProductoCloud =
                                                         false;
                                                   }
                                                   if (selectedUploadedFiles
-                                                              .length ==
-                                                          selectedMedia
-                                                              .length &&
-                                                      downloadUrls.length ==
-                                                          selectedMedia
-                                                              .length) {
+                                                          .length ==
+                                                      selectedMedia.length) {
                                                     safeSetState(() {
-                                                      _model.uploadedLocalFile_fotoProducto =
+                                                      _model.uploadedLocalFile_fotoProductoCloud =
                                                           selectedUploadedFiles
                                                               .first;
-                                                      _model.uploadedFileUrl_fotoProducto =
-                                                          downloadUrls.first;
                                                     });
                                                     showUploadMessage(
                                                         context, 'Success!');
@@ -1429,24 +1409,65 @@ class _FormularioProductoAdminWidgetState
                                                   }
                                                 }
 
-                                                _model.imagenSubida = _model
-                                                    .uploadedFileUrl_fotoProducto;
+                                                if (_model.uploadedLocalFile_fotoProductoCloud !=
+                                                        null &&
+                                                    (_model.uploadedLocalFile_fotoProductoCloud
+                                                            .bytes?.isNotEmpty ??
+                                                        false)) {
+                                                  _model.cloudProdRes =
+                                                      await UploadToCloudinaryCall
+                                                          .call(
+                                                    cloudName: 'tmnmvpxx',
+                                                    uploadPreset:
+                                                        'flutterflow_citas',
+                                                    file: _model
+                                                        .uploadedLocalFile_fotoProductoCloud,
+                                                  );
+
+                                                  if ((_model.cloudProdRes
+                                                          ?.succeeded ??
+                                                      true)) {
+                                                    _model.imagenSubida =
+                                                        UploadToCloudinaryCall
+                                                            .secureUrl(
+                                                      (_model.cloudProdRes
+                                                              ?.jsonBody ??
+                                                          ''),
+                                                    );
+                                                    safeSetState(() {});
+                                                    ScaffoldMessenger.of(
+                                                            context)
+                                                        .showSnackBar(
+                                                      SnackBar(
+                                                        content: Text(
+                                                          'Imagen subida a Cloudinary',
+                                                          style: TextStyle(),
+                                                        ),
+                                                        duration: Duration(
+                                                            milliseconds: 4000),
+                                                      ),
+                                                    );
+                                                  } else {
+                                                    ScaffoldMessenger.of(
+                                                            context)
+                                                        .showSnackBar(
+                                                      SnackBar(
+                                                        content: Text(
+                                                          'Error al subir imagen a Cloudinary.',
+                                                          style: TextStyle(),
+                                                        ),
+                                                        duration: Duration(
+                                                            milliseconds: 4000),
+                                                      ),
+                                                    );
+                                                  }
+                                                }
+
                                                 safeSetState(() {});
-                                                ScaffoldMessenger.of(context)
-                                                    .showSnackBar(
-                                                  SnackBar(
-                                                    content: Text(
-                                                      'Imagen subida',
-                                                      style: TextStyle(),
-                                                    ),
-                                                    duration: Duration(
-                                                        milliseconds: 4000),
-                                                  ),
-                                                );
                                               },
                                               text: FFLocalizations.of(context)
                                                   .getText(
-                                                'nllpgozt' /* Subir imagen a Firebase Storag... */,
+                                                'nllpgozt' /* Subir imagen (Cloudinary) */,
                                               ),
                                               options: FFButtonOptions(
                                                 width: double.infinity,

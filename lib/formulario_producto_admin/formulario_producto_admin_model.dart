@@ -1,6 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
+import '/backend/api_requests/api_calls.dart';
 import '/backend/backend.dart';
-import '/backend/firebase_storage/storage.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
@@ -103,11 +103,12 @@ class FormularioProductoAdminModel
   FormFieldController<String>? categoriaProdDropdownValueController;
   // State field(s) for disponibleToggle widget.
   bool? disponibleToggleValue;
-  bool isDataUploading_fotoProducto = false;
-  FFUploadedFile uploadedLocalFile_fotoProducto =
+  bool isDataUploading_fotoProductoCloud = false;
+  FFUploadedFile uploadedLocalFile_fotoProductoCloud =
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
-  String uploadedFileUrl_fotoProducto = '';
 
+  // Stores action output result for [Backend Call - API (UploadToCloudinary)] action in Button widget.
+  ApiCallResponse? cloudProdRes;
   // State field(s) for urlImagenProdInput widget.
   FocusNode? urlImagenProdInputFocusNode;
   TextEditingController? urlImagenProdInputTextController;

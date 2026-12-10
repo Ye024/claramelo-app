@@ -1,6 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
+import '/backend/api_requests/api_calls.dart';
 import '/backend/backend.dart';
-import '/backend/firebase_storage/storage.dart';
 import '/backend/schema/structs/index.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_choice_chips.dart';
@@ -56,11 +56,12 @@ class BrowniedescripcionModel
   TextEditingController? comentarioResenaTextController;
   String? Function(BuildContext, String?)?
       comentarioResenaTextControllerValidator;
-  bool isDataUploading_fotoResena = false;
-  FFUploadedFile uploadedLocalFile_fotoResena =
+  bool isDataUploading_fotoResenaCloud = false;
+  FFUploadedFile uploadedLocalFile_fotoResenaCloud =
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
-  String uploadedFileUrl_fotoResena = '';
 
+  // Stores action output result for [Backend Call - API (UploadToCloudinary)] action in Button widget.
+  ApiCallResponse? cloudResenaRes;
   // State field(s) for urlFotoResenaInput widget.
   FocusNode? urlFotoResenaInputFocusNode;
   TextEditingController? urlFotoResenaInputTextController;

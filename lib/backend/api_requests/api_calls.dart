@@ -38,6 +38,37 @@ class GetExchangeRateCall {
       ));
 }
 
+class UploadToCloudinaryCall {
+  static Future<ApiCallResponse> call({
+    String? cloudName = 'tmnmvpxx',
+    String? uploadPreset = 'flutterflow_citas',
+    FFUploadedFile? file,
+  }) async {
+    return ApiManager.instance.makeApiCall(
+      callName: 'UploadToCloudinary',
+      apiUrl: 'https://api.cloudinary.com/v1_1/${cloudName}/image/upload',
+      callType: ApiCallType.POST,
+      headers: {},
+      params: {
+        'upload_preset': uploadPreset,
+        'file': file,
+      },
+      bodyType: BodyType.MULTIPART,
+      returnBody: true,
+      encodeBodyUtf8: false,
+      decodeUtf8: false,
+      cache: false,
+      isStreamingApi: false,
+      alwaysAllowBody: false,
+    );
+  }
+
+  static String? secureUrl(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.secure_url''',
+      ));
+}
+
 class ApiPagingParams {
   int nextPageNumber = 0;
   int numItems = 0;
